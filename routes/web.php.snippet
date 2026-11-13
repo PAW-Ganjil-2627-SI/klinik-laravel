@@ -1,0 +1,7 @@
+<?php
+// Salin route berikut ke routes/web.php (jangan mengganti seluruh file jika ada route lain).
+use App\Http\Controllers\PasienController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', fn () => redirect()->route('pasien.index'));
+Route::resource('pasien', PasienController::class)->except(['show']);
