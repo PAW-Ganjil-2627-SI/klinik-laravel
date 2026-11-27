@@ -8,15 +8,13 @@ class Pasien extends Model
 {
     protected $table = 'pasien';
 
+    protected $primaryKey = 'id';
+
     public $timestamps = false;
 
-    protected $fillable = [
-        'rm', 'nama', 'tgl_lahir', 'domisili', 'kontak_nama', 'kontak_telp'
-    ];
+    protected $guarded = [];
 
     protected $casts = [
         'tgl_lahir' => 'date',
     ];
-
-    protected $guarded = [];
 }
