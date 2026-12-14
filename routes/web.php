@@ -27,3 +27,8 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/pasien/{id}', [PasienController::class, 'destroy'])->name('pasien.destroy');
 });
+
+// Endpoint API publik (tanpa login) untuk TP Modul 5
+Route::get('/api/pasien-public', function () {
+    return \App\Models\Pasien::all();
+});
